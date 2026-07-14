@@ -17,4 +17,4 @@ COPY . /app
 EXPOSE 3000
 
 # Ejecuta mdbook en modo servidor
-CMD ["bash", "-c", "MDBOOK_PREPROCESSOR__HACKTRICKS__ENV=dev mdbook serve --hostname 0.0.0.0 --port 3000"]
+CMD ["bash", "-c", "MDBOOK_PREPROCESSOR__HACKTRICKS__ENV=dev RUST_LOG=error mdbook serve --hostname 0.0.0.0 --port 3000 2>/dev/null"]
