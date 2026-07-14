@@ -9,12 +9,9 @@ RUN mkdir -p ~/.ssh && \
     ssh-keyscan -H github.com >> ~/.ssh/known_hosts && \
     git config --global --add safe.directory /app
 
-# Copiamos el repo clonado en CapRover al contenedor
+# Copiamos el repo ya clonado por Railway al contenedor
 WORKDIR /app
 COPY . /app
-
-# Selecciona idioma y construye la documentación
-RUN git checkout ${LANG} && git pull
 
 # Exponemos el puerto que usará mdbook
 EXPOSE 3000
